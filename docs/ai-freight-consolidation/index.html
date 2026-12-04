@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Freight Consolidation – Companion Page</title>
+<style>
+  :root {
+    --ink: #1c2330; --muted: #5a6475; --line: #d9dee6; --bg: #f6f7f9; --card: #ffffff;
+    --accent: #1f4e79; --accent-soft: #e8f0f8;
+    --ok: #1d6b45; --ok-soft: #e3f3ea; --mid: #8a5a00; --mid-soft: #fdf1d8; --low: #8c2f2f; --low-soft: #f8e4e4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  header { background: var(--accent); color: #fff; padding: 36px 20px 30px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding: 0; }
+  header h1 { font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+  header p { margin: 0; color: #dbe7f3; font-size: 15px; }
+  .notice { margin-top: 16px; background: rgba(255,255,255,.14); border-left: 4px solid #fff; padding: 10px 14px; font-size: 14px; }
+  main { padding: 24px 0 40px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; margin-bottom: 20px; }
+  h2 { font-size: 19px; margin: 0 0 6px; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .rq { font-size: 16px; background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 12px 16px; margin: 0 0 14px; }
+  .thesis { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: #eef1f5; font-weight: 700; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .yes { background: var(--ok-soft); color: var(--ok); } .no { background: #eceff3; color: #44505f; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 6px 0; font-size: 14px; }
+  .verdict { font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 6px; display: inline-block; margin-bottom: 6px; }
+  .v-ok { background: var(--ok-soft); color: var(--ok); } .v-mid { background: var(--mid-soft); color: var(--mid); } .v-low { background: var(--low-soft); color: var(--low); }
+  .calc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  input[type=number] { width: 100%; padding: 8px 10px; font-size: 16px; border: 1px solid #aeb6c2; border-radius: 6px; font-family: inherit; }
+  .results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .res { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: #fafbfc; }
+  .res .k { font-size: 13px; color: var(--muted); }
+  .res .v { font-size: 22px; font-weight: 700; color: var(--accent); margin: 2px 0; }
+  .res .f { font-size: 13px; color: var(--muted); }
+  .caveat { font-size: 13px; background: var(--mid-soft); border-left: 4px solid var(--mid); padding: 10px 14px; margin-top: 14px; }
+  .checks label { font-weight: 400; font-size: 15px; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .checks input { margin-top: 4px; }
+  .out { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 15px; font-weight: 700; }
+  ol.src { font-size: 13px; padding-left: 20px; } ol.src li { margin-bottom: 6px; }
+  footer { font-size: 13px; color: var(--muted); padding-bottom: 30px; }
+  @media (max-width: 720px) { .grid, .calc, .results { grid-template-columns: 1fr; } table { font-size: 13px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Does AI Add Value to Freight Consolidation in Distribution Network Planning?</h1>
+    <p>Companion page to a Master's essay for the module AI for Operations and Supply Chain Management, SRH Hamburg.</p>
+    <div class="notice"><strong>Illustrative own work, not evidence.</strong> This page summarises the essay's argument and lets the reader recompute one payback example. The findings come from the cited sources, not from this page.</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="question">
+  <h2>Research question and central position</h2>
+  <p class="rq">To what extent does AI-supported freight consolidation and transportation planning improve productivity, financial return and operational reliability compared with conventional rule-based and optimisation methods, and what ethical issues does it raise?</p>
+  <p class="thesis">AI adds measurable value mainly as a component inside optimisation-led planning. It speeds up planning and finds recurring consolidation patterns, while classical optimisation keeps plans feasible. The evidence is mostly offline or company-reported, so the financial case is plausible but not independently proven.</p>
+</section>
+
+<section id="layers">
+  <h2>What counts as AI? Four layers of digital support</h2>
+  <p class="sub">Only the last layer is AI. Benefits of the first three must not be credited to AI.</p>
+  <table>
+    <thead><tr><th>Layer</th><th>Meaning</th><th>Example in freight consolidation</th><th>AI?</th></tr></thead>
+    <tbody>
+      <tr><td>Digitalisation</td><td>Information held and exchanged in digital form</td><td>Orders and shipments recorded in an ERP system</td><td><span class="tag no">No</span></td></tr>
+      <tr><td>Automation</td><td>Predefined rules executed without manual work</td><td>A fixed rule that merges orders for the same destination (illustrative)</td><td><span class="tag no">No</span></td></tr>
+      <tr><td>Optimisation</td><td>A solver searches for the best feasible plan of a mathematical model</td><td>Mixed-integer programme; UPS route optimisation (Holland et al., 2017)</td><td><span class="tag no">No</span></td></tr>
+      <tr><td>AI (machine learning)</td><td>Models learn patterns from data to support decisions</td><td>Clustering of past shipments (Cheng et al., 2025); ML model approximating a solver (Ojha et al., 2024)</td><td><span class="tag yes">Yes</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="evidence">
+  <h2>Evidence base at a glance</h2>
+  <p class="sub">Each row states what the source reports and the main limit on its use.</p>
+  <table>
+    <thead><tr><th>Source</th><th>Evidence type</th><th>Main reported result</th><th>Main limitation</th></tr></thead>
+    <tbody>
+      <tr><td>Cheng et al. (2025)</td><td>Preprint; offline experiments on real freight data</td><td>About 50% cost reduction at high-volume destinations and over 36% at lower-volume ones against planning without consolidation; 3 to 9 times the reduction of a nearest-neighbour heuristic</td><td>Three weeks of test data, 30 destinations; main baseline is <em>no consolidation</em></td></tr>
+      <tr><td>Ojha et al. (2024)</td><td>Preprint; computational study on industrial instances</td><td>Proxy about 10 times faster than a commercial solver at equal objective value; 12% to 15% less trailer capacity with alternate routing</td><td>Offline; capacity gain linked to alternate routing, not to the ML component</td></tr>
+      <tr><td>Holland et al. (2017)</td><td>Company-reported case (UPS ORION)</td><td>More than $295 million to build; expected savings of $300 to $400 million a year</td><td>Savings are expected; described as metaheuristic optimisation; very large carrier</td></tr>
+      <tr><td>Fink et al. (2026)</td><td>Consultancy survey, 30 logistics companies</td><td>Only 13% report measurable financial impact from AI</td><td>Small, self-reported sample</td></tr>
+      <tr><td>Rani et al. (2024)</td><td>EU JRC qualitative case studies</td><td>Positive productivity effects; reduced worker discretion; surveillance already present in South Africa and India</td><td>Warehouse and postal work, not freight planning</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="scorecard">
+  <h2>The four required dimensions</h2>
+  <p class="sub">Verdicts summarise the essay's analysis and state how far the evidence goes.</p>
+  <div class="grid">
+    <div class="card"><h3>Productivity</h3><span class="verdict v-ok">Demonstrated in offline tests</span>
+      <p>Large cost and capacity effects in real-data experiments. Most of the saving comes from consolidating at all, so the AI-specific share is the margin over simpler methods.</p></div>
+    <div class="card"><h3>Return on investment</h3><span class="verdict v-mid">Plausible at scale, unproven elsewhere</span>
+      <p>The one quantified case is company-reported and expected. No independently measured ROI for AI-based consolidation was found.</p></div>
+    <div class="card"><h3>Reliability</h3><span class="verdict v-mid">Conditional on design and data</span>
+      <p>Feasibility and stability come from a hybrid ML and optimisation design with planners in the loop. Drift and post-deployment performance are undocumented.</p></div>
+    <div class="card"><h3>Ethics</h3><span class="verdict v-mid">Conditional on the link to drivers</span>
+      <p>Low risk for shipment planning alone. Risk rises when plans allocate tasks to, or evaluate, individual drivers, where the EU AI Act may apply.</p></div>
+  </div>
+</section>
+
+<section id="calculator">
+  <h2>Illustrative payback calculation</h2>
+  <p class="sub">Pre-filled with the company-reported UPS ORION figures (Holland et al., 2017). Values can be changed to explore the arithmetic.</p>
+  <div class="calc">
+    <div><label for="inv">Investment (USD million)</label><input id="inv" type="number" min="0" step="1" value="295"></div>
+    <div><label for="lo">Annual benefit, low (USD million)</label><input id="lo" type="number" min="0" step="1" value="300"></div>
+    <div><label for="hi">Annual benefit, high (USD million)</label><input id="hi" type="number" min="0" step="1" value="400"></div>
+  </div>
+  <div class="results">
+    <div class="res"><div class="k">Payback period (years)</div><div class="v" id="pb">–</div><div class="f">Investment ÷ annual net benefit</div></div>
+    <div class="res"><div class="k">First-year simple ROI</div><div class="v" id="roi">–</div><div class="f">(Benefit − investment) ÷ investment × 100</div></div>
+  </div>
+  <div class="caveat"><strong>Read with care.</strong> The investment is stated as "more than" $295 million, running costs and discounting are excluded, and the savings are expected, not measured. ORION is described as a metaheuristic optimisation system, so the example shows that optimisation-led planning can pay off at very large scale, not that AI does.</div>
+</section>
+
+<section id="conditions">
+  <h2>Conditions under which AI adds value</h2>
+  <p class="sub">A reasoning aid based on the essay's synthesis. It is not a validated scoring model.</p>
+  <div class="checks" id="checks">
+    <label><input type="checkbox"> Shipment density is high enough for recurring consolidation opportunities</label>
+    <label><input type="checkbox"> ERP and transport data are integrated and of good quality</label>
+    <label><input type="checkbox"> The design is hybrid, so that plans stay feasible</label>
+    <label><input type="checkbox"> Planners can review and override plans, and a conventional fallback exists</label>
+    <label><input type="checkbox"> Governance keeps driver-level data out of planning and involves employee representatives</label>
+  </div>
+  <div class="out" id="condout"></div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="src">
+    <li>Cheng, S., Hijazi, A., Konak, J., Erera, A., &amp; Van Hentenryck, P. (2025). <em>SPOT: Spatio-temporal pattern mining and optimization for load consolidation in freight transportation networks</em> [Preprint]. arXiv:2504.09680.</li>
+    <li>Ojha, R., Chen, W., Zhang, H., Khir, R., Erera, A., &amp; Van Hentenryck, P. (2024). <em>Optimization-based learning for dynamic load planning in trucking service networks</em> [Preprint]. arXiv:2307.04050.</li>
+    <li>Holland, C., Levis, J., Nuggehalli, R., Santilli, B., &amp; Winters, J. (2017). UPS optimizes delivery routes. <em>Interfaces, 47</em>(1), 8–23. https://doi.org/10.1287/inte.2016.0875</li>
+    <li>Fink, M., et al. (2026, August 24). <em>Logistics AI hasn't fully paid off yet in logistics. But it will.</em> Boston Consulting Group.</li>
+    <li>Rani, U., Pesole, A., &amp; González Vázquez, I. (2024). <em>Algorithmic management practices in regular workplaces: Case studies in logistics and healthcare</em> (JRC136063). https://doi.org/10.2760/712475</li>
+  </ol>
+  <p class="sub">The full reference list is in the essay.</p>
+</section>
+
+<footer>
+  Author: Daniel Hoffarth. This page was built with the help of an AI assistant (Claude), which is disclosed in the essay's declaration. It contains no data from the course case.
+</footer>
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  function calc() {
+    const inv = parseFloat($('inv').value), lo = parseFloat($('lo').value), hi = parseFloat($('hi').value);
+    const ok = v => isFinite(v) && v > 0;
+    if (!ok(inv) || !ok(lo) || !ok(hi)) { $('pb').textContent = '–'; $('roi').textContent = '–'; return; }
+    const pb = v => (inv / v).toFixed(2), roi = v => (((v - inv) / inv) * 100).toFixed(1) + '%';
+    $('pb').textContent = pb(hi) + ' to ' + pb(lo);
+    $('roi').textContent = roi(lo) + ' to ' + roi(hi);
+  }
+  ['inv', 'lo', 'hi'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+
+  const boxes = [...document.querySelectorAll('#checks input')];
+  function cond() {
+    const n = boxes.filter(b => b.checked).length, out = $('condout');
+    let cls, msg;
+    if (n === 5) { cls = 'v-ok'; msg = 'All five conditions are met: AI is most likely to add value beyond conventional methods.'; }
+    else if (n >= 3) { cls = 'v-mid'; msg = n + ' of 5 conditions are met: the benefit over conventional methods is uncertain. Address the missing conditions first.'; }
+    else { cls = 'v-low'; msg = n + ' of 5 conditions are met: rule-based consolidation or standard optimisation is likely the better starting point.'; }
+    out.className = 'out ' + cls; out.textContent = msg;
+  }
+  boxes.forEach(b => b.addEventListener('change', cond));
+  cond();
+</script>
+</body>
+</html>
